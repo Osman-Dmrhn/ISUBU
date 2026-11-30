@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.UI;
 
 public class EnemyAI : MonoBehaviour
 {
@@ -15,6 +16,7 @@ public class EnemyAI : MonoBehaviour
     [Header("Can Ayarlarý")]
     public int maxHealth = 50;
     private int currentHealth;
+
 
     void Start()
     {
@@ -92,7 +94,6 @@ public class EnemyAI : MonoBehaviour
     {
         currentHealth -= damageAmount;
         Debug.Log(gameObject.name + " hasar aldý! Kalan Can: " + currentHealth);
-
         if (currentHealth <= 0)
         {
             Die();

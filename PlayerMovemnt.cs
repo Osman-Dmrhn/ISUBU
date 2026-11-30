@@ -1,5 +1,6 @@
 using Unity.Hierarchy;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class NewMonoBehaviourScript : MonoBehaviour
 {
@@ -14,12 +15,15 @@ public class NewMonoBehaviourScript : MonoBehaviour
     private float speed;
 
     public float stamina = 100f;
-
+    public Slider staminaSlider;
     public int health = 100;
+    public Slider healthSlider;
 
     void Start()
     {
         characterController= GetComponent<CharacterController>();
+        staminaSlider.value = (stamina/100);
+        healthSlider.value = (health/100);
     }
 
     // Update is called once per frame
@@ -43,6 +47,7 @@ public class NewMonoBehaviourScript : MonoBehaviour
         {
             speed = runSpeed;
             stamina -= 1f*Time.deltaTime;
+            staminaSlider.value = (stamina / 100);
         }
         else
         {
@@ -57,7 +62,8 @@ public class NewMonoBehaviourScript : MonoBehaviour
             Debug.Log("jump");
             velocity.y = Mathf.Sqrt(-2 * gravity * jumpHeight);
             stamina -= 20f;
-        }
+            staminaSlider.value = (stamina / 100);
+            }
 
         velocity.y += gravity*Time.deltaTime;
         characterController.Move(velocity*Time.deltaTime);
@@ -71,8 +77,11 @@ public class NewMonoBehaviourScript : MonoBehaviour
 
     public void TakeDamage(int damage)
     {
-        if(health>0)
-            health-=damage;
+        if (health > 0)
+        {
+            health -= damage;
+            healthSlider.value = (health / 100);
+        }
         if (health < 0)
         {
             gameObject.SetActive(false);
